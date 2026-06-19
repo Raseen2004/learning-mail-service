@@ -1,0 +1,17 @@
+# Please rename this file into application.yaml
+
+spring:
+  application:
+    name: learning-mail-service
+    
+  mail:
+    host: sandbox.smtp.mailtrap.io  #change host based on your mail service provider
+    port: your_post
+    username: your_username
+    password: your_password
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
