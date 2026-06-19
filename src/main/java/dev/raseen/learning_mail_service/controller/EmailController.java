@@ -32,13 +32,10 @@ public class EmailController {
 
     @PostMapping("/mime-mail")
     public String sendMimeMail(@Valid @RequestBody MailRequest request) {
-        String convertIntoHtml = "<h3>Hello <b>" + request.getTo() + "</b></h3><br><p>" +
-                request.getBody() +
-                "</p>";
         boolean flag = mimeEmailService.sendMail(
                 request.getTo(),
                 request.getSubject(),
-                convertIntoHtml);
+                request.getBody());
         return flag ? "Successfully Sent" : "Error";
     }
 }
